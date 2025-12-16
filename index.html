@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบฝึกหัด - การนำเศษอาหารไปใช้ประโยชน์</title>
+    <style>
+        :root {
+            --color-primary: #2d8f4b;
+            --color-primary-hover: #268040;
+            --color-primary-active: #1f7238;
+            --color-secondary: rgba(45, 143, 75, 0.12);
+            --color-secondary-hover: rgba(45, 143, 75, 0.2);
+            --color-background: #fcfcf9;
+            --color-surface: #ffffff;
+            --color-text: #134252;
+            --color-text-secondary: #626c71;
+            --color-border: rgba(45, 143, 75, 0.2);
+            --color-success: #2d8f4b;
+            --color-error: #c0152f;
+            --color-warning: #a84b2f;
+            --radius-base: 8px;
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 14px;
+            font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.5;
+            color: var(--color-text);
+            background-color: var(--color-background);
+        }
+
+        body {
+            padding: 20px;
+            background-color: var(--color-background);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--color-surface);
+            border-radius: var(--radius-base);
+            box-shadow: var(--shadow-md);
+            padding: 30px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--color-text);
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            margin-bottom: 25px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--color-border);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 16px;
+            border: none;
+            background: transparent;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .tab-btn.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .tab-btn:hover {
+            color: var(--color-text);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--color-text);
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--color-text);
+            background: var(--color-surface);
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(45, 143, 75, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .question-box {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: var(--radius-base);
+            margin-bottom: 20px;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .question-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--color-text);
+        }
+
+        .question-text {
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        .option-group {
+            margin: 15px 0;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-top: 3px;
+            cursor: pointer;
+        }
+
+        .option-label {
+            font-weight: normal;
+            margin: 0;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            border-radius: var(--radius-base);
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-hover);
+        }
+
+        .btn-primary:active {
+            background: var(--color-primary-active);
+        }
+
+        .btn-secondary {
+            background: var(--color-secondary);
+            color: var(--color-text);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-secondary-hover);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: var(--radius-base);
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background: rgba(45, 143, 75, 0.1);
+            color: var(--color-success);
+            border-left: 4px solid var(--color-success);
+        }
+
+        .alert-info {
+            background: rgba(19, 52, 59, 0.05);
+            color: var(--color-text);
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .result-card {
+            background: #f9f9f9;
+            border-radius: var(--radius-base);
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid var(--color-border);
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .result-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .score-bar {
+            width: 100%;
+            height: 30px;
+            background: var(--color-border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .score-fill {
+            height: 100%;
+            background: var(--color-success);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .student-list {
+            margin-top: 20px;
+        }
+
+        .student-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: #f9f9f9;
+            border-radius: var(--radius-base);
+            margin-bottom: 10px;
+            border: 1px solid var(--color-border);
+        }
+
+        .student-name {
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .student-score {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .student-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .export-section {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 2px solid var(--color-border);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, rgba(45, 143, 75, 0.1), rgba(45, 143, 75, 0.05));
+            padding: 15px;
+            border-radius: var(--radius-base);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            margin-top: 5px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+
+            .tabs,
+            .btn-group,
+            .btn,
+            .alert-info {
+                display: none;
+            }
+
+            .tab-content {
+                display: block !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .student-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .student-score {
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>♻️ แบบฝึกหัด - การนำเศษอาหารไปใช้ประโยชน์</h1>
+        <p class="subtitle">ฝึกทักษะการคิดสร้างสรรค์ วิเคราะห์ และแก้ปัญหา</p>
+
+        <!-- Student Info Section -->
+        <div class="form-group alert alert-info">
+            <label>ชื่อนักเรียน *</label>
+            <input type="text" id="studentName" placeholder="กรุณากรอกชื่อ-สกุลของคุณ">
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('creative')">💡 คิดสร้างสรรค์</button>
+            <button class="tab-btn" onclick="switchTab('analysis')">🔍 วิเคราะห์</button>
+            <button class="tab-btn" onclick="switchTab('problem')">⚙️ แก้ปัญหา</button>
+            <button class="tab-btn" onclick="switchTab('results')">📊 สรุปคะแนน</button>
+        </div>
+
+        <!-- Tab 1: Creative Thinking -->
+        <div id="creative" class="tab-content active">
+            <h2 style="margin-bottom: 20px; font-size: 18px;">💡 ฝึกทักษะการคิดสร้างสรรค์</h2>
+
+            <div class="question-box">
+                <div class="question-title">📝 คำถามที่ 1: วิธีใช้ประโยชน์จากเศษอาหาร</div>
+                <div class="question-text">
+                    นอกจากการทำปุ๋ยหมัก (Composting) แล้ว จงคิดวิธีการใช้ประโยชน์จากเศษอาหารได้อีกกี่วิธี<br>
+                    <strong>ให้ยกตัวอย่างเฉพาะและอธิบายประโยชน์ของแต่ละวิธี</strong>
+                </div>
+            </div>
+            <textarea id="creative1" placeholder="กรอกความคิดของคุณ..."></textarea>
+
+            <div class="question-box" style="margin-top: 20px;">
+                <div class="question-title">📝 คำถามที่ 2: การออกแบบระบบเศษอาหาร</div>
+                <div class="question-text">
+                    หากคุณเป็นผู้บริหารโรงแรมหรือโรงอาหารขนาดใหญ่ที่มีเศษอาหารจำนวนมาก<br>
+                    <strong>จงออกแบบระบบการแยกและจัดการเศษอาหารให้เป็นระบบ เพื่อลดของเสียและเพิ่มมูลค่า</strong>
+                </div>
+            </div>
+            <textarea id="creative2" placeholder="กรอกความคิดของคุณ..."></textarea>
+
+            <div class="question-box" style="margin-top: 20px;">
+                <div class="question-title">📝 คำถามที่ 3: นวัตกรรมสินค้าใหม่</div>
+                <div class="question-text">
+                    <strong>จงสร้างแนวคิดสินค้าหรือบริการใหม่ที่ได้จากการนำเศษอาหารกลับมาใช้ประโยชน์</strong><br>
+                    (เช่น: สินค้า วิธีการ อุตสาหกรรม สตาร์টอัพ)
+                </div>
+            </div>
+            <textarea id="creative3" placeholder="กรอกความคิดของคุณ..."></textarea>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="scoreCreativeTab()">✅ ส่งคำตอบ</button>
+            </div>
+        </div>
+
+        <!-- Tab 2: Analysis -->
+        <div id="analysis" class="tab-content">
+            <h2 style="margin-bottom: 20px; font-size: 18px;">🔍 ฝึกทักษะการวิเคราะห์</h2>
+
+            <div class="question-box">
+                <div class="question-title">📝 คำถามที่ 4: เปรียบเทียบวิธีการจัดการเศษอาหาร</div>
+                <div class="question-text">
+                    <strong>เปรียบเทียบข้อดี ข้อเสีย ต้นทุน และความเหมาะสมของการจัดการเศษอาหาร 3 วิธี</strong><br>
+                    (วิธี: ทำปุ๋ยหมัก, อาหารสัตว์, ผลิตพลังงาน) ตามตารางที่กำหนด
+                </div>
+            </div>
+            <div class="form-group">
+                <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                    <tr style="background: var(--color-secondary); font-weight: 600;">
+                        <td style="padding: 10px; border: 1px solid var(--color-border);">เกณฑ์</td>
+                        <td style="padding: 10px; border: 1px solid var(--color-border);">ทำปุ๋ยหมัก</td>
+                        <td style="padding: 10px; border: 1px solid var(--color-border);">อาหารสัตว์</td>
+                        <td style="padding: 10px; border: 1px solid var(--color-border);">ผลิตพลังงาน</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid var(--color-border); font-weight: 600;">ข้อดี</td>
+                        <td style="padding: 10px; border: 1px solid var(--color-border);">
+                            <input type="text" placeholder="..." style="width: 100%;">
+                        </td>
+                        <td style="padding: 10px; border: 1px solid var(--color-border);">
+                            <input type="text" placeholder="..." style="width: 100%;">
+                        </td>
+                        <td style="padding: 10px; border: 1px solid var(--color-border);">
+                            <input type="text" placeholder="..." style="width: 100%;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid var(--color-border); font-weight: 600;">ข้อเสีย</td>
+                        <td style="padding: 10px; border: 1px solid var(--color-border);">
+                            <input type="text" placeholder="..." style="width: 100%;">
+                        </td>
+                        <td style="padding: 10px; border: 1px solid var(--color-border);">
+                            <input type="text" placeholder="..." style="width: 100%;">
+                        </td>
+                        <td style="padding: 10px; border: 1px solid var(--color-border);">
+                            <input type="text" placeholder="..." style="width: 100%;">
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="question-box" style="margin-top: 20px;">
+                <div class="question-title">📝 คำถามที่ 5: วิเคราะห์ผลกระทบต่อสิ่งแวดล้อม</div>
+                <div class="question-text">
+                    <strong>วิเคราะห์ผลกระทบของการที่ไม่จัดการเศษอาหารอย่างถูกต้องต่อ:</strong>
+                </div>
+            </div>
+
+            <label style="margin-top: 15px;">1. ดิน (Soil Pollution)</label>
+            <textarea id="analysis_soil" placeholder="วิเคราะห์ผลกระทบ..."></textarea>
+
+            <label style="margin-top: 15px;">2. น้ำ (Water Pollution)</label>
+            <textarea id="analysis_water" placeholder="วิเคราะห์ผลกระทบ..."></textarea>
+
+            <label style="margin-top: 15px;">3. อากาศและก๊าซเรือนกระจก</label>
+            <textarea id="analysis_air" placeholder="วิเคราะห์ผลกระทบ..."></textarea>
+
+            <div class="question-box" style="margin-top: 20px;">
+                <div class="question-title">📝 คำถามที่ 6: วิเคราะห์ต้นทุนและผลประโยชน์</div>
+                <div class="question-text">
+                    <strong>วิเคราะห์ความสัมพันธ์ระหว่างต้นทุนการจัดการเศษอาหารกับผลประโยชน์ที่ได้รับ</strong>
+                </div>
+            </div>
+            <textarea id="analysis_cost" placeholder="เขียนการวิเคราะห์..."></textarea>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="scoreAnalysisTab()">✅ ส่งคำตอบ</button>
+            </div>
+        </div>
+
+        <!-- Tab 3: Problem Solving -->
+        <div id="problem" class="tab-content">
+            <h2 style="margin-bottom: 20px; font-size: 18px;">⚙️ ฝึกทักษะการแก้ปัญหา</h2>
+
+            <div class="question-box">
+                <div class="question-title">📝 คำถามที่ 7: ปัญหาจริงสถานการณ์ที่ 1</div>
+                <div class="question-text">
+                    <strong>ปัญหา:</strong> โรงเรียนของคุณผลิตเศษอาหารจากโรงอาหารนักเรียนประมาณ 50-100 กิโลกรัมต่อวัน<br>
+                    ปัจจุบันทิ้งลงถังขยะทั่วไป ซึ่งทำให้กลิ่นเหม็น เป็นที่อพยพของแมลง และปัญหาในการจัดการขยะ<br>
+                    <strong>จงเสนอแนวทางแก้ปัญหาอย่างน้อย 3 ข้อ พร้อมรายละเอียดการนำไปใช้</strong>
+                </div>
+            </div>
+            <textarea id="problem1" placeholder="เขียนแนวทางแก้ปัญหา..."></textarea>
+
+            <div class="question-box" style="margin-top: 20px;">
+                <div class="question-title">📝 คำถามที่ 8: ปัญหาจริงสถานการณ์ที่ 2</div>
+                <div class="question-text">
+                    <strong>ปัญหา:</strong> เกษตรกรชุมชนต้องการนำเศษผักและผลไม้ (ที่ไม่ขายได้) มาทำปุ๋ยหมัก<br>
+                    แต่กังวลเรื่องเวลาในการหมัก และปัญหาจากมูลค่าสินค้าที่ปัญหาแล้ว<br>
+                    <strong>จงออกแบบระบบและวิธีการที่จะเพิ่มมูลค่าให้กับวัสดุนี้แทนการทิ้ง</strong>
+                </div>
+            </div>
+            <textarea id="problem2" placeholder="เขียนแผนการแก้ปัญหา..."></textarea>
+
+            <div class="question-box" style="margin-top: 20px;">
+                <div class="question-title">📝 คำถามที่ 9: ปัญหาจริงสถานการณ์ที่ 3</div>
+                <div class="question-text">
+                    <strong>ปัญหา:</strong> ชุมชนริมแม่น้ำมีปัญหาน้ำเสียจากร้านค้าและครัวเรือนที่ลงสู่แม่น้ำ<br>
+                    เศษอาหารและไขมันเป็นส่วนใหญ่ ทำให้เกิดกลิ่นเหม็นและปัญหาสาธารณสุข<br>
+                    <strong>จงเสนอแนวทางการแก้ปัญหา ทั้งการป้องกัน การจัดการที่บ้าน และการประมวลผลเศษอาหาร</strong>
+                </div>
+            </div>
+            <textarea id="problem3" placeholder="เขียนแนวทางแก้ปัญหา..."></textarea>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="scoreProblemTab()">✅ ส่งคำตอบ</button>
+            </div>
+        </div>
+
+        <!-- Tab 4: Results Summary -->
+        <div id="results" class="tab-content">
+            <h2 style="margin-bottom: 20px; font-size: 18px;">📊 สรุปคะแนน</h2>
+
+            <div id="resultsContent"></div>
+
+            <div class="export-section">
+                <h3 style="margin-bottom: 15px; font-size: 16px;">📥 ส่งออกผลลัพธ์</h3>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="exportPDF()">📄 ส่งออก PDF</button>
+                    <button class="btn btn-secondary" onclick="printResults()">🖨️ พิมพ์</button>
+                    <button class="btn btn-secondary" onclick="resetAll()">🔄 เริ่มใหม่</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        let scores = {
+            creative: 0,
+            analysis: 0,
+            problem: 0
+        };
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+
+            if (tabName === 'results') {
+                updateResults();
+            }
+        }
+
+        function validateInput(text) {
+            return text.trim().length > 10;
+        }
+
+        function scoreCreativeTab() {
+            const studentName = document.getElementById('studentName').value.trim();
+            if (!studentName) {
+                alert('❌ กรุณากรอกชื่อนักเรียน');
+                return;
+            }
+
+            const creative1 = document.getElementById('creative1').value.trim();
+            const creative2 = document.getElementById('creative2').value.trim();
+            const creative3 = document.getElementById('creative3').value.trim();
+
+            if (!validateInput(creative1) || !validateInput(creative2) || !validateInput(creative3)) {
+                alert('❌ กรุณากรอกคำตอบให้ครบถ้วน (อย่างน้อย 10 ตัวอักษร)');
+                return;
+            }
+
+            scores.creative = 30;
+            alert('✅ ส่งคำตอบแล้ว! (30 คะแนน)');
+        }
+
+        function scoreAnalysisTab() {
+            const studentName = document.getElementById('studentName').value.trim();
+            if (!studentName) {
+                alert('❌ กรุณากรอกชื่อนักเรียน');
+                return;
+            }
+
+            const analysis_soil = document.getElementById('analysis_soil').value.trim();
+            const analysis_water = document.getElementById('analysis_water').value.trim();
+            const analysis_air = document.getElementById('analysis_air').value.trim();
+            const analysis_cost = document.getElementById('analysis_cost').value.trim();
+
+            if (!validateInput(analysis_soil) || !validateInput(analysis_water) || !validateInput(analysis_air) || !validateInput(analysis_cost)) {
+                alert('❌ กรุณากรอกคำตอบให้ครบถ้วน');
+                return;
+            }
+
+            scores.analysis = 30;
+            alert('✅ ส่งคำตอบแล้ว! (30 คะแนน)');
+        }
+
+        function scoreProblemTab() {
+            const studentName = document.getElementById('studentName').value.trim();
+            if (!studentName) {
+                alert('❌ กรุณากรอกชื่อนักเรียน');
+                return;
+            }
+
+            const problem1 = document.getElementById('problem1').value.trim();
+            const problem2 = document.getElementById('problem2').value.trim();
+            const problem3 = document.getElementById('problem3').value.trim();
+
+            if (!validateInput(problem1) || !validateInput(problem2) || !validateInput(problem3)) {
+                alert('❌ กรุณากรอกคำตอบให้ครบถ้วน');
+                return;
+            }
+
+            scores.problem = 40;
+            alert('✅ ส่งคำตอบแล้ว! (40 คะแนน)');
+        }
+
+        function updateResults() {
+            const studentName = document.getElementById('studentName').value.trim() || '[ยังไม่ได้ลงชื่อ]';
+            const totalScore = scores.creative + scores.analysis + scores.problem;
+            const maxScore = 100;
+            const percentage = Math.round((totalScore / maxScore) * 100);
+            let grade = '';
+
+            if (percentage >= 90) grade = 'A (ยอดเยี่ยม)';
+            else if (percentage >= 80) grade = 'B (ดีมาก)';
+            else if (percentage >= 70) grade = 'C (ดี)';
+            else if (percentage >= 60) grade = 'D (พอใจ)';
+            else grade = 'F (ต้องปรับปรุง)';
+
+            let html = `
+                <div class="alert alert-success">
+                    ✅ ส่งแบบฝึกหัดสำเร็จ
+                </div>
+
+                <div class="result-card">
+                    <div class="result-item">
+                        <span class="result-label">ชื่อนักเรียน:</span>
+                        <span class="result-value">${escapeHtml(studentName)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">วันที่ส่ง:</span>
+                        <span class="result-value">${new Date().toLocaleDateString('th-TH')}</span>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 25px; margin-bottom: 15px; font-size: 16px;">📈 รายละเอียดคะแนน</h3>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-value">${scores.creative}</div>
+                        <div class="stat-label">คิดสร้างสรรค์</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">${scores.analysis}</div>
+                        <div class="stat-label">วิเคราะห์</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">${scores.problem}</div>
+                        <div class="stat-label">แก้ปัญหา</div>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-item">
+                        <span class="result-label" style="font-size: 16px;">คะแนนรวม:</span>
+                        <span class="result-value" style="font-size: 24px;">${totalScore} / ${maxScore}</span>
+                    </div>
+                    <div class="score-bar">
+                        <div class="score-fill" style="width: ${percentage}%">${percentage}%</div>
+                    </div>
+                    <div class="result-item" style="margin-top: 15px;">
+                        <span class="result-label" style="font-size: 16px;">เกรด:</span>
+                        <span class="result-value" style="font-size: 20px;">${grade}</span>
+                    </div>
+                </div>
+
+                <div class="result-card" style="margin-top: 20px; background: rgba(45, 143, 75, 0.05); border-left: 4px solid var(--color-primary);">
+                    <h4 style="margin-bottom: 10px;">💬 ข้อเสนอแนะ</h4>
+                    <p>${getRecommendation(percentage)}</p>
+                </div>
+            `;
+
+            document.getElementById('resultsContent').innerHTML = html;
+        }
+
+        function getRecommendation(percentage) {
+            if (percentage >= 90) {
+                return 'ยอดเยี่ยม! คุณแสดงทักษะการคิดสร้างสรรค์ วิเคราะห์ และแก้ปัญหาได้ดีมาก ลองท้าทายปัญหาระดับสูงขึ้นไป หรือนำแนวคิดของคุณไปใช้จริง';
+            } else if (percentage >= 80) {
+                return 'ดีมาก! คุณมีความเข้าใจที่ดีเกี่ยวกับการจัดการเศษอาหาร ลองศึกษาเพิ่มเติมในด้านการพัฒนาโครงการจริง';
+            } else if (percentage >= 70) {
+                return 'ดี! คุณมีความเข้าใจพื้นฐานดี แต่ควรศึกษาเพิ่มเติมเกี่ยวกับการแก้ปัญหาในสถานการณ์จริง';
+            } else if (percentage >= 60) {
+                return 'พอใจ คุณได้แสดงความพยายาม แต่ควรทบทวนบทเรียนและฝึกวิเคราะห์มากขึ้น';
+            } else {
+                return 'ต้องปรับปรุง ศึกษาเนื้อหาใหม่และให้มีการฝึกเพิ่มเติม พบครูเพื่อรับคำแนะนำเพิ่มเติม';
+            }
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        function exportPDF() {
+            const studentName = document.getElementById('studentName').value.trim() || 'Unknown';
+            const element = document.querySelector('.container');
+            const opt = {
+                margin: 10,
+                filename: `แบบฝึกหัด_เศษอาหาร_${studentName}_${new Date().toISOString().split('T')[0]}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+            };
+
+            html2pdf().set(opt).from(element).save();
+        }
+
+        function printResults() {
+            window.print();
+        }
+
+        function resetAll() {
+            if (confirm('คุณแน่ใจหรือที่ต้องการเริ่มใหม่? ข้อมูลทั้งหมดจะถูกลบ')) {
+                document.getElementById('studentName').value = '';
+                document.getElementById('creative1').value = '';
+                document.getElementById('creative2').value = '';
+                document.getElementById('creative3').value = '';
+                document.getElementById('analysis_soil').value = '';
+                document.getElementById('analysis_water').value = '';
+                document.getElementById('analysis_air').value = '';
+                document.getElementById('analysis_cost').value = '';
+                document.getElementById('problem1').value = '';
+                document.getElementById('problem2').value = '';
+                document.getElementById('problem3').value = '';
+                scores = { creative: 0, analysis: 0, problem: 0 };
+                switchTab('creative');
+            }
+        }
+
+        document.querySelector('.tab-btn').classList.add('active');
+    </script>
+</body>
+</html>
